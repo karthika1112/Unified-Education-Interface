@@ -1,146 +1,313 @@
-/* Auth container */
-.auth-page {
-  max-width: 420px;
-  margin: 4rem auto;
-  padding: 2rem;
-  background: var(--color-white);
+/* =========================================================
+   UEI Authentication Pages (Login & Register)
+   ========================================================= */
+
+.uei-auth-shell {
+  min-height: calc(100vh - 68px);
+  background: radial-gradient(circle at top right, #ede9fe 0%, var(--color-bg) 48%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.uei-auth-card {
+  width: 100%;
+  max-width: 1040px;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  overflow: hidden;
 }
 
-.auth-title {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
+/* Left Visual Panel */
+.uei-auth-visual {
+  background: linear-gradient(155deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+  color: #ffffff;
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Feedback banner */
-.auth-feedback {
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  margin-bottom: 1.25rem;
-  font-size: 0.9rem;
-  line-height: 1.4;
+.uei-auth-visual::after {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -90px;
+  bottom: -90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+  pointer-events: none;
 }
 
-.auth-feedback--info {
-  background: #f3ecff;
-  border: 1px solid var(--color-primary);
-  color: var(--color-dark);
+.uei-auth-visual__copy {
+  position: relative;
+  z-index: 1;
 }
 
-.auth-feedback--error {
-  background: #fff1f2;
-  border: 1px solid #e11d48;
-  color: #9f1239;
+.uei-auth-visual__title {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: var(--weight-extrabold);
+  color: #ffffff;
+  line-height: 1.22;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
-/* Form */
-.auth-form .form-group {
+.uei-auth-visual__desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #ede9fe;
+}
+
+.uei-auth-visual__illustration {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+}
+
+.uei-auth-visual__illustration img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.uei-auth-visual__highlights {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.uei-auth-visual__highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: #f3efff;
+}
+
+/* Right Form Panel */
+.uei-auth-form-panel {
+  padding: 2.75rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.uei-auth-form-panel__header {
+  margin-bottom: 1.75rem;
+}
+
+.uei-auth-form-panel__mobile-logo {
+  display: none;
   margin-bottom: 1rem;
 }
 
-.auth-form label {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-weight: 500;
+.uei-auth-form-panel__title {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: var(--weight-extrabold);
   color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
 }
 
-.auth-form input,
-.auth-form select {
-  width: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
+.uei-auth-form-panel__subtitle {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
 }
 
-/* Password wrapper */
-.password-wrapper {
+/* Feedback Banner */
+.uei-auth-feedback {
   display: flex;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
-.password-wrapper .toggle-pass {
-  background: var(--color-primary);
-  color: var(--color-white);
+.uei-auth-feedback--error {
+  background-color: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger-text);
+}
+
+.uei-auth-feedback--success {
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+.uei-auth-feedback--info {
+  background-color: var(--color-soft-purple);
+  border: 1px solid var(--primary-200);
+  color: var(--primary-800);
+}
+
+/* Form Layout */
+.uei-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.uei-auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.uei-auth-input-icon {
+  position: absolute;
+  left: 0.875rem;
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.uei-auth-input--with-icon {
+  padding-left: 2.5rem;
+}
+
+.uei-auth-input--with-toggle {
+  padding-right: 2.75rem;
+}
+
+.uei-auth-pass-toggle {
+  position: absolute;
+  right: 0.5rem;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
   border: none;
-  padding: 0 0.75rem;
-  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.password-wrapper .toggle-pass:hover {
-  background: var(--color-dark);
+.uei-auth-pass-toggle:hover:not(:disabled) {
+  background-color: var(--color-soft-purple);
+  color: var(--color-primary);
 }
 
-.password-wrapper .toggle-pass:active {
-  transform: scale(0.96);
-}
-
-/* Buttons scoped to auth-page so LandingPage buttons are unaffected */
-.auth-page .btn {
-  width: 100%;
-  padding: 0.75rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
-}
-
-.auth-page .btn--primary {
-  background: var(--color-primary);
-  color: var(--color-white);
-}
-
-.auth-page .btn--primary:hover {
-  background: var(--color-dark);
-}
-
-.auth-page .btn--primary:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.auth-page .btn:disabled,
-.password-wrapper .toggle-pass:disabled {
-  opacity: 0.65;
+.uei-auth-pass-toggle:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-.auth-page .btn:focus-visible,
-.password-wrapper .toggle-pass:focus-visible {
-  outline: 2px solid var(--color-dark);
-  outline-offset: 2px;
+.uei-auth-submit {
+  width: 100%;
+  margin-top: 0.35rem;
 }
 
-/* Errors */
-.auth-page .error {
-  color: #c00;
-  font-size: 0.85rem;
+.uei-auth-spin {
+  animation: ueiAuthSpin 0.8s linear infinite;
 }
 
-/* Switch links */
-.auth-switch {
-  text-align: center;
-  margin-top: 1rem;
+@keyframes ueiAuthSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.auth-switch a {
+/* Footer Links */
+.uei-auth-links {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+}
+
+.uei-auth-links a {
   color: var(--color-primary);
+  font-weight: var(--weight-semibold);
   text-decoration: none;
-  font-weight: 500;
 }
 
-.auth-switch a:hover {
+.uei-auth-links a:hover {
   text-decoration: underline;
 }
 
-/* Responsive */
+.uei-auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-secondary) !important;
+  font-weight: var(--weight-medium) !important;
+  font-size: 0.84rem;
+}
+
+.uei-auth-back-link:hover {
+  color: var(--color-primary) !important;
+}
+
+/* Tablet (768px) */
+@media (max-width: 900px) {
+  .uei-auth-card {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .uei-auth-visual {
+    padding: 2rem;
+  }
+
+  .uei-auth-visual__illustration {
+    display: none;
+  }
+
+  .uei-auth-form-panel {
+    padding: 2.25rem 2rem;
+  }
+}
+
+/* Mobile (375px) */
 @media (max-width: 480px) {
-  .auth-page {
-    margin: 1rem;
-    padding: 1rem;
+  .uei-auth-shell {
+    padding: 1.25rem 0.9rem;
+    align-items: flex-start;
+  }
+
+  .uei-auth-visual {
+    display: none;
+  }
+
+  .uei-auth-form-panel__mobile-logo {
+    display: block;
+  }
+
+  .uei-auth-form-panel {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .uei-auth-form-panel__title {
+    font-size: 1.4rem;
   }
 }

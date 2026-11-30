@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" role="img" aria-label="Administrator analytics and department management illustration">
+  <rect x="8" y="8" width="304" height="184" rx="20" fill="#F3EFFF" />
+  <!-- Main dashboard frame -->
+  <rect x="34" y="28" width="252" height="144" rx="14" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+  <rect x="50" y="44" width="84" height="10" rx="5" fill="#5B21B6" />
+  <rect x="50" y="60" width="56" height="6" rx="3" fill="#C4B5FD" />
+  <!-- Bar chart -->
+  <rect x="54" y="114" width="22" height="40" rx="5" fill="#DDD6FE" />
+  <rect x="86" y="96" width="22" height="58" rx="5" fill="#A78BFA" />
+  <rect x="118" y="82" width="22" height="72" rx="5" fill="#7C3AED" />
+  <rect x="150" y="102" width="22" height="52" rx="5" fill="#6D28D9" />
+  <!-- Verified Admin Shield -->
+  <path d="M232 62L260 72V96C260 116 248 130 232 138C216 130 204 116 204 96V72L232 62Z" fill="#7C3AED" />
+  <path d="M222 98L229 105L243 90" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

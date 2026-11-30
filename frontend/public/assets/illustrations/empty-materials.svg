@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120" fill="none" role="img" aria-label="No study materials available illustration">
+  <rect x="20" y="14" width="140" height="92" rx="16" fill="#F3EFFF" />
+  <!-- Open book -->
+  <path d="M48 44C62 45 76 49 88 55V88C76 82 62 79 48 78V44Z" fill="#7C3AED" />
+  <path d="M128 44C114 45 100 49 88 55V88C100 82 114 79 128 78V44Z" fill="#A78BFA" />
+  <circle cx="128" cy="40" r="11" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+  <path d="M124 40H132" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" />
+</svg>

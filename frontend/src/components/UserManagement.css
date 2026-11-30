@@ -172,8 +172,8 @@
 }
 
 .mgmt-table th {
-  background-color: #f8fafc;
-  color: var(--color-text-muted);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -196,7 +196,7 @@
 }
 
 .mgmt-table tbody tr:hover {
-  background-color: #faf5ff;
+  background-color: var(--color-soft-purple);
 }
 
 .mgmt-table tbody tr:last-child td {
@@ -383,7 +383,7 @@
 
 .error-banner {
   background-color: var(--color-danger-bg);
-  border: 1px solid #fecaca;
+  border: 1px solid var(--color-danger-border);
   color: var(--color-danger-text);
   padding: 0.85rem 1.25rem;
   border-radius: var(--radius-md);
@@ -391,4 +391,24 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .mgmt-controls {
+    padding: 1rem;
+  }
+  .search-input-wrapper {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .control-select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .mgmt-pagination {
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
 }

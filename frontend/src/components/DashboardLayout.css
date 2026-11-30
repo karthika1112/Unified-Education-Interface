@@ -1,9 +1,12 @@
-/* Admin layout structure */
+/* =========================================================
+   UEI Portal Layout Structure
+   ========================================================= */
+
 .admin-dashboard-layout {
   display: flex;
   min-height: 100vh;
   background-color: var(--color-bg);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
 }
 
 .admin-main {
@@ -12,12 +15,12 @@
   flex-direction: column;
   min-width: 0;
   overflow-x: hidden;
-  background-color: #f8fafc;
+  background-color: var(--color-bg);
 }
 
 .admin-content-area {
   flex: 1;
-  padding: 2rem 2.5rem;
+  padding: 2rem 2.25rem;
   max-width: 1440px;
   width: 100%;
   margin: 0 auto;
@@ -25,14 +28,11 @@
 
 @media (max-width: 1024px) {
   .admin-content-area {
-    padding: 1.5rem;
+    padding: 1.5rem 1.25rem;
   }
 }
 
 @media (max-width: 768px) {
-  .admin-dashboard-layout {
-    flex-direction: column;
-  }
   .admin-content-area {
     padding: 1rem;
   }

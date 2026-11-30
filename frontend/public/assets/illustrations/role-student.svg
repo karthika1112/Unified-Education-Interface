@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" role="img" aria-label="Student learning resources and academic progress illustration">
+  <rect x="8" y="8" width="304" height="184" rx="20" fill="#F3EFFF" />
+  <!-- Learning card -->
+  <rect x="36" y="32" width="248" height="136" rx="14" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+  <!-- Open book icon -->
+  <path d="M62 62C78 64 94 70 106 78V122C94 114 78 109 62 108V62Z" fill="#7C3AED" />
+  <path d="M150 62C134 64 118 70 106 78V122C118 114 134 109 150 108V62Z" fill="#A78BFA" />
+  <!-- Progress ring & coursework -->
+  <circle cx="222" cy="86" r="28" stroke="#EDE9FE" stroke-width="8" />
+  <path d="M222 58A28 28 0 1 1 196 96" stroke="#7C3AED" stroke-width="8" stroke-linecap="round" />
+  <rect x="184" y="128" width="76" height="10" rx="5" fill="#EDE9FE" />
+  <rect x="62" y="132" width="88" height="8" rx="4" fill="#DDD6FE" />
+</svg>

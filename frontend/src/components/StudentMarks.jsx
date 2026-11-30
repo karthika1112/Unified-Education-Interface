@@ -140,7 +140,7 @@ const StudentMarks = () => {
 
             {/* Subject-wise & Assessment-Type Summaries */}
             {(subjectSummaries.length > 0 || typeSummaries.length > 0) && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.25rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem' }}>
                 {subjectSummaries.length > 0 && (
                   <div className="mgmt-card">
                     <div className="mgmt-controls" style={{ justifyContent: 'flex-start' }}>

@@ -2,20 +2,23 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.55);
+  background-color: rgba(30, 27, 46, 0.52);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
+  z-index: var(--z-modal);
   padding: 1rem;
 }
 
 .modal-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border-radius: var(--radius-xl);
   width: 100%;
   max-width: 520px;
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
   box-shadow: var(--shadow-xl);
   border: 1px solid var(--color-border);
   overflow: hidden;
@@ -72,6 +75,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  overflow-y: auto;
 }
 
 .form-field {
@@ -105,7 +109,7 @@
 
 .modal-footer {
   padding: 1.25rem 1.75rem;
-  background-color: #f8fafc;
+  background-color: var(--color-surface-subtle);
   border-top: 1px solid var(--color-border-subtle);
   display: flex;
   justify-content: flex-end;

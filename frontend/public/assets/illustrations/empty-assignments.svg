@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120" fill="none" role="img" aria-label="No assignments available illustration">
+  <rect x="20" y="14" width="140" height="92" rx="16" fill="#F3EFFF" />
+  <!-- Clipboard -->
+  <rect x="56" y="28" width="68" height="68" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+  <rect x="74" y="22" width="32" height="12" rx="5" fill="#7C3AED" />
+  <rect x="68" y="46" width="44" height="7" rx="3.5" fill="#EDE9FE" />
+  <rect x="68" y="60" width="36" height="6" rx="3" fill="#DDD6FE" />
+  <path d="M68 76L73 81L82 71" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="88" y="74" width="24" height="6" rx="3" fill="#EDE9FE" />
+</svg>

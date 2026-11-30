@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" fill="none" role="img" aria-label="Unified Education Interface White Logo">
+  <!-- Translucent white badge for dark/purple backgrounds -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Subtle technology circuit nodes -->
+  <path d="M18 22L24 16M46 22L40 16M32 10V15" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
+  <circle cx="17" cy="23" r="1.75" fill="#FFFFFF" opacity="0.85" />
+  <circle cx="47" cy="23" r="1.75" fill="#FFFFFF" opacity="0.85" />
+  <circle cx="32" cy="9.5" r="1.75" fill="#FFFFFF" />
+
+  <!-- Geometric graduation cap -->
+  <path d="M32 14L49 21.5L32 29L15 21.5L32 14Z" fill="#FFFFFF" />
+  <path d="M22.5 25.5V31.5C22.5 33.4 26.8 35.5 32 35.5C37.2 35.5 41.5 33.4 41.5 31.5V25.5L32 29.7L22.5 25.5Z" fill="#FFFFFF" fill-opacity="0.82" />
+  <path d="M46.5 22.8V31.5" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" opacity="0.85" />
+  <circle cx="46.5" cy="32.8" r="1.6" fill="#FFFFFF" />
+
+  <!-- Open book -->
+  <path d="M14 37.5C14 36.4 14.9 35.6 16 35.8C21.2 36.6 26.8 38.4 31.2 41.2V51.2C26.5 48.5 20.9 47.1 15.6 46.8C14.7 46.7 14 46 14 45.1V37.5Z" fill="#FFFFFF" />
+  <path d="M50 37.5C50 36.4 49.1 35.6 48 35.8C42.8 36.6 37.2 38.4 32.8 41.2V51.2C37.5 48.5 43.1 47.1 48.4 46.8C49.3 46.7 50 46 50 45.1V37.5Z" fill="#FFFFFF" fill-opacity="0.82" />
+  <line x1="32" y1="41" x2="32" y2="51.5" stroke="#5B21B6" stroke-width="1.5" stroke-linecap="round" />
+  <circle cx="32" cy="41.2" r="2" fill="#FFFFFF" />
+
+  <!-- White brand typography -->
+  <text x="76" y="31" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.03em" fill="#FFFFFF">UEI</text>
+  <text x="76" y="48" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.02em" fill="#EDE9FE">Unified Education Interface</text>
+</svg>

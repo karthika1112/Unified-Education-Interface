@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import StudentSidebar from './StudentSidebar.jsx';
 import Header from './Header.jsx';
-import { getStudentDashboard } from '../api/courseworkApi.js';
+import { getStudentDashboard, getStudentMaterials } from '../api/courseworkApi.js';
 import {
   BookOpen,
+  FolderOpen,
   FileCheck2,
   CalendarCheck2,
   Award,
+  UserCheck,
   Megaphone,
   Sparkles,
   ArrowRight,
@@ -17,12 +19,15 @@ import {
   XCircle,
   Calendar,
 } from 'lucide-react';
+import EmptyState from './common/EmptyState.jsx';
+import LoadingState from './common/LoadingState.jsx';
 import './DashboardLayout.css';
 import './Dashboard.css';
 import './StatCards.css';
 
 const StudentDashboard = () => {
   const [data, setData] = useState(null);
+  const [materialsCount, setMaterialsCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -30,14 +35,24 @@ const StudentDashboard = () => {
     let isMounted = true;
     const fetchDashboard = async () => {
       try {
-        const res = await getStudentDashboard();
-        if (isMounted) {
-          setData(res);
+        const [dashRes, matRes] = await Promise.allSettled([
+          getStudentDashboard(),
+          getStudentMaterials({ limit: 1 }),
+        ]);
+
+        if (!isMounted) return;
+
+        if (dashRes.status === 'fulfilled') {
+          setData(dashRes.value);
           setError(null);
-        }
-      } catch (err) {
-        if (isMounted) {
+        } else {
+          const err = dashRes.reason;
           setError(err.response?.data?.message || err.message || 'Unable to load student dashboard');
+        }
+
+        if (matRes.status === 'fulfilled') {
+          const m = matRes.value;
+          setMaterialsCount(m?.total ?? m?.materials?.length ?? 0);
         }
       } finally {
         if (isMounted) {
@@ -97,10 +112,7 @@ const StudentDashboard = () => {
         <Header title="Student Portal" />
         <main className="admin-content-area">
           {/* Welcome Banner */}
-          <div
-            className="dashboard-welcome-banner"
-            style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #4338ca 100%)' }}
-          >
+          <div className="dashboard-welcome-banner">
             <div className="dashboard-welcome-content">
               <div className="dashboard-welcome-tag">
                 <Sparkles size={14} /> Academic Student Workspace
@@ -110,9 +122,16 @@ const StudentDashboard = () => {
                 Track your enrolled subjects, upcoming assignment deadlines, attendance, and academic performance.
               </p>
             </div>
-            <div className="dashboard-welcome-badge">
-              <BookOpen size={28} />
-              <span>{loading ? '...' : `${metrics.enrolledSubjectsCount || 0} Subjects`}</span>
+            <div className="dashboard-welcome-visual">
+              <img
+                src="/assets/illustrations/role-student.svg"
+                alt="Student learning resources and academic progress"
+                className="dashboard-welcome-illustration"
+              />
+              <div className="dashboard-welcome-badge">
+                <BookOpen size={28} />
+                <span>{loading ? '…' : `${metrics.enrolledSubjectsCount || 0} Subjects`}</span>
+              </div>
             </div>
           </div>
 
@@ -133,9 +152,23 @@ const StudentDashboard = () => {
               </div>
               <div className="stat-card-modern__body">
                 <span className="stat-card-modern__value">
-                  {loading ? '...' : metrics.enrolledSubjectsCount ?? 0}
+                  {loading ? '…' : metrics.enrolledSubjectsCount ?? 0}
                 </span>
                 <span className="stat-card-modern__label">Enrolled Subjects</span>
+              </div>
+            </div>
+
+            <div className="stat-card-modern">
+              <div className="stat-card-modern__header">
+                <div className="stat-card-modern__icon-wrapper blue">
+                  <FolderOpen size={22} />
+                </div>
+              </div>
+              <div className="stat-card-modern__body">
+                <span className="stat-card-modern__value">
+                  {loading ? '…' : materialsCount}
+                </span>
+                <span className="stat-card-modern__label">Study Materials</span>
               </div>
             </div>
 
@@ -201,11 +234,12 @@ const StudentDashboard = () => {
               {loading ? (
                 <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--primary-600)' }}>Loading deadlines...</div>
               ) : upcomingDeadlines.length === 0 ? (
-                <div className="table-empty-state">
-                  <FileCheck2 size={36} strokeWidth={1.5} />
-                  <h4>No upcoming deadlines</h4>
-                  <p>You have no upcoming assignment due dates right now.</p>
-                </div>
+                <EmptyState
+                  illustration="/assets/illustrations/empty-assignments.svg"
+                  illustrationAlt="No upcoming assignment deadlines"
+                  title="No upcoming deadlines"
+                  description="You have no upcoming assignment due dates right now."
+                />
               ) : (
                 <div className="table-responsive">
                   <table className="mgmt-table">
@@ -256,7 +290,7 @@ const StudentDashboard = () => {
           </div>
 
           {/* Recent Marks & Recent Attendance */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
             {/* Recent Marks */}
             <div className="mgmt-card">
               <div className="mgmt-controls" style={{ justifyContent: 'space-between' }}>
@@ -414,6 +448,19 @@ const StudentDashboard = () => {
             </div>
 
             <div className="dashboard-shortcuts-grid">
+              <Link to="/student/materials" className="shortcut-card">
+                <div className="shortcut-card__icon blue">
+                  <FolderOpen size={24} />
+                </div>
+                <div className="shortcut-card__info">
+                  <h4>Study Materials</h4>
+                  <p>Search, preview metadata, and download materials for your enrolled subjects.</p>
+                </div>
+                <div className="shortcut-card__arrow">
+                  <ArrowRight size={18} />
+                </div>
+              </Link>
+
               <Link to="/student/assignments" className="shortcut-card">
                 <div className="shortcut-card__icon purple">
                   <FileCheck2 size={24} />
@@ -441,12 +488,25 @@ const StudentDashboard = () => {
               </Link>
 
               <Link to="/student/marks" className="shortcut-card">
-                <div className="shortcut-card__icon blue">
+                <div className="shortcut-card__icon amber">
                   <Award size={24} />
                 </div>
                 <div className="shortcut-card__info">
-                  <h4>Marks & Performance</h4>
+                  <h4>Marks &amp; Performance</h4>
                   <p>Inspect exam scores, subject averages, and instructor remarks.</p>
+                </div>
+                <div className="shortcut-card__arrow">
+                  <ArrowRight size={18} />
+                </div>
+              </Link>
+
+              <Link to="/student/profile" className="shortcut-card">
+                <div className="shortcut-card__icon purple">
+                  <UserCheck size={24} />
+                </div>
+                <div className="shortcut-card__info">
+                  <h4>Student Profile</h4>
+                  <p>Manage your personal details and update your account password.</p>
                 </div>
                 <div className="shortcut-card__arrow">
                   <ArrowRight size={18} />

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <linearGradient id="uei-fav-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#5B21B6" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#uei-fav-grad)" />
+  <!-- Tech node -->
+  <circle cx="16" cy="5.5" r="1.1" fill="#DDD6FE" />
+  <!-- Graduation cap -->
+  <path d="M16 7.5L25 11.5L16 15.5L7 11.5L16 7.5Z" fill="#FFFFFF" />
+  <path d="M11 13.5V16.6C11 17.7 13.2 18.8 16 18.8C18.8 18.8 21 17.7 21 16.6V13.5L16 15.8L11 13.5Z" fill="#EDE9FE" />
+  <!-- Open book -->
+  <path d="M7 19.5C7 18.9 7.5 18.5 8.1 18.6C10.8 19 13.6 20 15.6 21.4V26.2C13.3 24.9 10.6 24.2 8 24C7.4 24 7 23.6 7 23V19.5Z" fill="#FFFFFF" />
+  <path d="M25 19.5C25 18.9 24.5 18.5 23.9 18.6C21.2 19 18.4 20 16.4 21.4V26.2C18.7 24.9 21.4 24.2 24 24C24.6 24 25 23.6 25 23V19.5Z" fill="#EDE9FE" />
+</svg>

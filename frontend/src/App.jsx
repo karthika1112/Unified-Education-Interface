@@ -1,10 +1,11 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import LandingPage from './components/LandingPage.jsx';
 import Login from './components/Login.jsx';
 import Register from './components/Register.jsx';
 import { useAuth } from './context/AuthContext.jsx';
+import { LayoutProvider } from './context/LayoutContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 // Lazy-loaded Admin Components
@@ -53,8 +54,12 @@ const PageLoader = () => (
   </div>
 );
 
+const PUBLIC_NAVBAR_ROUTES = new Set(['/', '/login', '/register']);
+
 function App() {
   const { isInitializing } = useAuth();
+  const { pathname } = useLocation();
+  const showPublicNavbar = PUBLIC_NAVBAR_ROUTES.has(pathname);
 
   if (isInitializing) {
     return (
@@ -65,9 +70,10 @@ function App() {
   }
 
   return (
-    <div className="app">
-      <Navbar />
-      <Suspense fallback={<PageLoader />}>
+    <LayoutProvider>
+      <div className="app">
+        {showPublicNavbar && <Navbar />}
+        <Suspense fallback={<PageLoader />}>
         <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
@@ -258,8 +264,9 @@ function App() {
         {/* Fallback for unknown routes */}
         <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Suspense>
-    </div>
+        </Suspense>
+      </div>
+    </LayoutProvider>
   );
 }
 

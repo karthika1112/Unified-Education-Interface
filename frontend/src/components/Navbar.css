@@ -1,55 +1,120 @@
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background: var(--color-white);
+/* =========================================================
+   UEI Public Sticky Navbar
+   ========================================================= */
+
+.uei-navbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
 }
 
-.navbar__logo .logo-text {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--color-primary);
+.uei-navbar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
 }
 
-.navbar__links {
+.uei-navbar__brand {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.uei-navbar__links {
   list-style: none;
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 2rem;
   margin: 0;
   padding: 0;
 }
 
-.navbar__links a {
+.uei-navbar__links a {
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  padding: 0.35rem 0.25rem;
+  transition: color var(--transition-fast);
+}
+
+.uei-navbar__links a:hover {
+  color: var(--color-primary);
+}
+
+.uei-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.uei-navbar__toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.uei-navbar__mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+}
+
+.uei-navbar__mobile-menu a:not(.uei-btn) {
   text-decoration: none;
   color: var(--color-text);
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-md);
 }
 
-.navbar__login {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  text-decoration: none;
-  font-weight: 500;
-  color: var(--color-white);
-  background: var(--color-primary);
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+.uei-navbar__mobile-menu a:not(.uei-btn):hover {
+  background: var(--color-soft-purple);
+  color: var(--color-primary);
 }
 
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
+.uei-navbar__mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+@media (max-width: 900px) {
+  .uei-navbar {
+    padding: 0.85rem 1.25rem;
   }
-  .navbar__links {
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+  .uei-navbar__links,
+  .uei-navbar__actions {
+    display: none;
+  }
+  .uei-navbar__toggle {
+    display: inline-flex;
+  }
+  .uei-navbar__mobile-menu {
+    display: flex;
   }
 }

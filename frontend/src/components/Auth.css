@@ -1,0 +1,146 @@
+/* Auth container */
+.auth-page {
+  max-width: 420px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.auth-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+}
+
+/* Feedback banner */
+.auth-feedback {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.auth-feedback--info {
+  background: #f3ecff;
+  border: 1px solid var(--color-primary);
+  color: var(--color-dark);
+}
+
+.auth-feedback--error {
+  background: #fff1f2;
+  border: 1px solid #e11d48;
+  color: #9f1239;
+}
+
+/* Form */
+.auth-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.auth-form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+/* Password wrapper */
+.password-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.password-wrapper .toggle-pass {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: 0 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.password-wrapper .toggle-pass:hover {
+  background: var(--color-dark);
+}
+
+.password-wrapper .toggle-pass:active {
+  transform: scale(0.96);
+}
+
+/* Buttons scoped to auth-page so LandingPage buttons are unaffected */
+.auth-page .btn {
+  width: 100%;
+  padding: 0.75rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.auth-page .btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.auth-page .btn--primary:hover {
+  background: var(--color-dark);
+}
+
+.auth-page .btn--primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.auth-page .btn:disabled,
+.password-wrapper .toggle-pass:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-page .btn:focus-visible,
+.password-wrapper .toggle-pass:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 2px;
+}
+
+/* Errors */
+.auth-page .error {
+  color: #c00;
+  font-size: 0.85rem;
+}
+
+/* Switch links */
+.auth-switch {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.auth-switch a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-page {
+    margin: 1rem;
+    padding: 1rem;
+  }
+}

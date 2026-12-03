@@ -7,10 +7,17 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Ensure the local uploads directory exists strictly inside project root
-export const UPLOAD_BASE_DIR = path.resolve(__dirname, '../../uploads/materials');
+
+// Use temporary writable storage on Vercel.
+// Use the project uploads folder during local development.
+export const UPLOAD_BASE_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'uei-uploads', 'materials')
+  : path.resolve(__dirname, '../../uploads/materials');
+
 if (!fs.existsSync(UPLOAD_BASE_DIR)) {
   fs.mkdirSync(UPLOAD_BASE_DIR, { recursive: true });
 }
+
 
 // Allowed extensions and corresponding MIME types for strict dual verification
 const ALLOWED_MIME_TYPES = {
